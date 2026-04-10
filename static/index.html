@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clinic NL2SQL Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
+  </head>
+  <body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <main class="shell animate-in">
+      <header class="hero glass-card">
+        <div class="hero-left">
+          <p class="badge">AI + SQL + Analytics</p>
+          <h1>Clinic NL2SQL Assistant</h1>
+          <p>
+            Ask healthcare business questions in plain English. Get SQL, table
+            output, and charts instantly.
+          </p>
+        </div>
+        <div class="hero-right neo-panel">
+          <div class="stat">
+            <span class="stat-label">Validation</span>
+            <span class="stat-value">SELECT only</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Charts</span>
+            <span class="stat-value">Plotly auto</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Engine</span>
+            <span class="stat-value">Vanna 2.0</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="sample-section glass-card">
+        <h2>Try Sample Questions</h2>
+        <div id="sample-questions" class="sample-grid"></div>
+      </section>
+
+      <section class="chat-section glass-card">
+        <div id="chat-log" class="chat-log"></div>
+        <form id="chat-form" class="chat-input-wrap">
+          <input
+            id="question-input"
+            type="text"
+            placeholder="Example: Top 5 patients by spending"
+            maxlength="500"
+            required
+          />
+          <button id="send-btn" type="submit">Ask</button>
+        </form>
+      </section>
+    </main>
+
+    <template id="msg-template">
+      <article class="message">
+        <div class="message-head"></div>
+        <div class="message-body"></div>
+      </article>
+    </template>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
